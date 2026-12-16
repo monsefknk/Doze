@@ -1,0 +1,40 @@
+name: Doze
+options:
+  bundleIdPrefix: dev.portfolio
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  DozeKit:
+    path: DozeKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Doze:
+    type: application
+    platform: macOS
+    sources: [Doze]
+    dependencies:
+      - package: DozeKit
+    info:
+      path: Doze/Info.plist
+      properties:
+        CFBundleDisplayName: Doze
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.portfolio.doze
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+schemes:
+  Doze:
+    build:
+      targets:
+        Doze: all
+    test:
+      targets:
+        - package: DozeKit/DozeKitTests
