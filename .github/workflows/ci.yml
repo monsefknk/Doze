@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Test DozeKit
+        working-directory: DozeKit
+        run: swift test
+      - name: Generate project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build app (unsigned)
+        run: |
+          xcodebuild -project Doze.xcodeproj -scheme Doze -configuration Release \
+            -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build
+      - name: Zip app
+        if: startsWith(github.ref, 'refs/tags/')
+        run: ditto -c -k --keepParent build/Build/Products/Release/Doze.app Doze.zip
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Doze.zip
+          generate_release_notes: true
