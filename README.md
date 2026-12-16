@@ -40,8 +40,8 @@ The menu bar shows a moon when your Mac can sleep and a coffee cup when somethin
 ## Install
 
 **Download:** grab `Doze.zip` from the [latest release](https://github.com/monsefknk/Doze/releases/latest),
-unzip it and move **Doze.app** to Applications. The app isn't notarized yet, so the first time,
-right-click it and choose **Open** (see Known limitations).
+unzip it and move **Doze.app** to Applications. The app isn't notarized yet, so the first time macOS
+will block it: open **System Settings → Privacy & Security** and click **Open Anyway** (see Known limitations).
 
 **Homebrew:** a cask is on the roadmap.
 
@@ -110,7 +110,7 @@ open Doze.xcodeproj
 ## Known limitations
 
 - **Not signed or notarized.** Release builds are ad-hoc signed by CI, so Gatekeeper warns on first
-  launch: right-click → Open, or run `xattr -dr com.apple.quarantine /Applications/Doze.app`.
+  launch: use **Open Anyway** in System Settings → Privacy & Security, or run `xattr -dr com.apple.quarantine /Applications/Doze.app`.
   Notarization needs a paid Apple Developer account.
 - Wake reasons come from Apple's log text, which isn't a stable format. Unknown reasons are shown as
   their first raw token rather than guessed.
